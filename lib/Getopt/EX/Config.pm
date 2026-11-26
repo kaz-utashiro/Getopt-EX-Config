@@ -143,7 +143,15 @@ sub mod_argv {
 sub split_argv {
     my $argv = shift;
     my @my_argv;
-    if (@$argv and
+    if (@$argv and $argv->[0] =~ /\A-{3,}\z/) {
+	# leading terminator: ---, ----, ...
+	my $term = shift @$argv;
+	defined(my $i = first { $argv->[$_] eq $term } keys @$argv)
+	    or die "$term: terminator not found.\n";
+	splice @$argv, $i, 1;
+	@my_argv = splice @$argv, 0, $i;
+    }
+    elsif (@$argv and
 	$argv->[0] !~ /^-M/ and
 	defined(my $i = first { $argv->[$_] eq '--' } keys @$argv)) {
 	splice @$argv, $i, 1; # remove '--'
@@ -254,6 +262,26 @@ value is that the hash object is passed when calling the
 C<Getopt::Long> library.  The above code is equivalent to the
 following code.  See L<Getopt::Long/Storing options values in a hash>
 for detail.
+
+=head2 Argument Terminator
+
+The module arguments end at the first C<-->.  When they have to
+contain C<--> themselves, for example when they are a command which
+takes its own C<-->, put a word of three or more dashes at the start
+of them.  The word is removed and the arguments end at the same word
+instead of C<-->:
+
+    example -Mfoo --- cmd -x -- --- ...
+
+Here C<cmd -x --> is given to the module.  The terminator applies
+only to this use of the module, and it is an error if it is not
+found.  Use more dashes, like C<---->, when C<---> is also needed in
+the arguments.
+
+The C<--> inside the module arguments is left in them only when the
+module stops parsing before it, as with C<require_order> or
+C<pass_through> configuration.  Otherwise L<Getopt::Long> takes it as
+the end of options.
 
 =head2 Nested Hash Configuration
 
