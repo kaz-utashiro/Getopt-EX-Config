@@ -97,6 +97,26 @@ value is that the hash object is passed when calling the
 following code.  See ["Storing options values in a hash" in Getopt::Long](https://metacpan.org/pod/Getopt%3A%3ALong#Storing-options-values-in-a-hash)
 for detail.
 
+## Argument Terminator
+
+The module arguments end at the first `--`.  When they have to
+contain `--` themselves, for example when they are a command which
+takes its own `--`, put a word of three or more dashes at the start
+of them.  The word is removed and the arguments end at the same word
+instead of `--`:
+
+    example -Mfoo --- cmd -x -- --- ...
+
+Here `cmd -x --` is given to the module.  The terminator applies
+only to this use of the module, and it is an error if it is not
+found.  Use more dashes, like `----`, when `---` is also needed in
+the arguments.
+
+The `--` inside the module arguments is left in them only when the
+module stops parsing before it, as with `require_order` or
+`pass_through` configuration.  Otherwise [Getopt::Long](https://metacpan.org/pod/Getopt%3A%3ALong) takes it as
+the end of options.
+
 ## Nested Hash Configuration
 
 Config values can be hash references for structured configuration:
