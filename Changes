@@ -2,6 +2,14 @@ Revision history for Perl extension Getopt-EX-Config
 
 {{$NEXT}}
 
+1.03 2026-11-28T10:25:45Z
+
+    - A word of three or more dashes at the start of the module
+      arguments is their terminator in place of "--", so that they
+      can contain "--": "-Mfoo --- cmd -x -- --- ..." gives
+      "cmd -x --" to the module.  It applies only to that use of the
+      module, and a missing terminator is an error
+
 1.0202 2026-02-17T09:19:40Z
 
     - Fix set() bug: $c was not reset between iterations, causing

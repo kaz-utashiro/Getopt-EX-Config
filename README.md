@@ -15,7 +15,7 @@ Getopt::EX::Config - Getopt::EX module configuration interface
 
 # VERSION
 
-Version 1.0202
+Version 1.03
 
 # DESCRIPTION
 

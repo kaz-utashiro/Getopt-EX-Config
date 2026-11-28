@@ -3,7 +3,7 @@ package Getopt::EX::Config;
 use v5.14;
 use warnings;
 
-our $VERSION = '1.0202';
+our $VERSION = '1.03';
 
 our $REPLACE_UNDERSCORE = 1;
 
@@ -180,7 +180,7 @@ Getopt::EX::Config - Getopt::EX module configuration interface
 
 =head1 VERSION
 
-Version 1.0202
+Version 1.03
 
 =head1 DESCRIPTION
 
