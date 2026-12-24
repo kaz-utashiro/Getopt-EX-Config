@@ -83,7 +83,10 @@ sub getopt {
         if $REPLACE_UNDERSCORE;
 
     my $p = Getopt::Long::Parser->new(
-        config => [ 'bundling', @{$obj->{_configure} // []} ]
+        config => [
+	    qw(bundling no_auto_abbrev no_ignore_case),
+	    @{$obj->{_configure} // []}
+	]
     );
     $p->getoptionsfromarray(
 	$argv,
@@ -251,6 +254,10 @@ style option specifications.
 Then you can use module private option like this:
 
     example -Mcharcode --width --no-code --name=Benjy -- ...
+
+Option names have to be given in full and with their case: C<--wid> and
+C<--WIDTH> are not C<--width>, but errors.  An option added to the module
+later does not change what a name means.
 
 By default, option names with underscores are automatically aliased with
 dash equivalents. For example, if you specify C<long_lc!>, both C<--long_lc>
